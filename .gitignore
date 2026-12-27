@@ -1,0 +1,5 @@
+instance/
+.venv-windows/
+__pycache__/
+build/
+dist/

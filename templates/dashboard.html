@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Cases · PIXINT{% endblock %}
+{% block body %}
+<div class="hero"><p class="eyebrow">Digital image forensics</p><h1>Investigations</h1><p>Manage image evidence, examine forensic indicators, and document findings.</p></div>
+<div class="layout">
+<section class="panel"><h2>Cases <span class="count">{{ cases|length }}</span></h2>
+{% for case in cases %}
+<a class="row" href="{{ url_for('case_view', case_id=case.id) }}"><span><strong>{{ case.title }}</strong><small>Opened {{ case.created[:10] }}</small></span><span>{{ case.count }} evidence</span></a>
+{% else %}<p class="empty">Create a case to start an investigation.</p>{% endfor %}
+</section>
+<section class="panel"><h2>New case</h2><form method="post" class="stack">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><label>Case name<input name="title" maxlength="160" placeholder="Enter a case name" required></label><button>Create case</button>
+</form></section>
+</div>
+{% endblock %}

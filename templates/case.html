@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ case.title }} · PIXINT{% endblock %}
+{% block body %}
+<div class="hero"><p class="eyebrow"><a href="{{ url_for('dashboard') }}">Investigations</a> / Case</p><h1>{{ case.title }}</h1><p class="mono">{{ case.id }}</p></div>
+<div class="layout">
+<section class="panel"><h2>Evidence <span class="count">{{ evidence|length }}</span></h2>
+{% for item in evidence %}
+<a class="row" href="{{ url_for('evidence_view', evidence_id=item.id) }}"><span><strong>{{ item.filename }}</strong><small>Ingested {{ item.created[:10] }}</small></span><span>Examine</span></a>
+{% else %}<p class="empty">Upload an image to begin examining evidence.</p>{% endfor %}
+</section>
+<section class="panel"><h2>Add evidence</h2><form method="post" enctype="multipart/form-data" action="{{ url_for('upload', case_id=case.id) }}" class="stack">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label class="upload">Image file<input type="file" name="image" accept=".jpeg,.jpg,.png,.tif,.tiff,.webp" required></label>
+<small>JPEG, PNG, TIFF or WebP · up to 25 MB and 24 MP</small><button>Preserve original</button>
+</form></section>
+<section class="panel"><h2>Case details</h2><form method="post" class="stack">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><label>Name<input name="title" value="{{ case.title }}" maxlength="160" required></label><label>Notes<textarea name="notes" maxlength="12000">{{ case.notes }}</textarea></label><button>Save case</button></form></section>
+{% if evidence %}
+<section class="panel"><h2>Batch analysis</h2>
+<form method="post" action="{{ url_for('batch', case_id=case.id) }}" class="stack">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Method<select name="method">{% for method, info in methods.items() %}<option value="{{ method }}">{{ info[0] }}</option>{% endfor %}</select></label>
+<label>Evidence<select name="evidence" multiple size="5" required>{% for item in evidence %}<option value="{{ item.id }}">{{ item.filename }}</option>{% endfor %}</select></label>
+<small>Select up to 12 images. Each run uses the default method settings.</small><button>Run batch</button>
+</form></section>{% endif %}
+<section class="panel"><h2>Custody log</h2>
+<p>Chain status <strong>{{ custody.status }}</strong> · {{ custody['sealed event count'] }} sealed events</p>
+{% if custody['legacy event count'] %}<p>{{ custody['legacy event count'] }} events predate sealing.</p>{% endif %}
+<a href="{{ url_for('custody_export', case_id=case.id) }}">View custody record</a><div class="log">{% for event in events %}<div class="row"><span>{{ event.action }}<small>{{ event.created }} · {{ event.actor }}</small></span></div>{% endfor %}</div></section>
+</div>
+{% endblock %}

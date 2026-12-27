@@ -1,0 +1,286 @@
+{
+  "scope": "Smoke benchmark only. Eight files from two existing documentation images and controlled derivatives. The portrait reference is presumed unmanipulated and its acquisition history is unverified. The pdfTeX reference contains a Photoshop software tag and is treated as benign. The thresholds are illustrative and were not calibrated.",
+  "environment": {
+    "python": "3.14.10",
+    "pillow": "12.3.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "methods": {
+    "clone": {
+      "threshold": 8,
+      "metrics": {
+        "TP": 2,
+        "TN": 2,
+        "FP": 2,
+        "FN": 0,
+        "false positive rate": 0.5,
+        "recall": 1.0,
+        "precision": 0.5,
+        "accuracy": 0.666667
+      },
+      "samples": [
+        {
+          "path": "portrait-reference.jpg",
+          "label": "genuine",
+          "source": "portrait",
+          "origin": "/usr/share/doc/texlive-doc/dvipdfm/mwicks.jpeg",
+          "sha256": "9a21941c5760c2e469ddf90638dbae0cae4f5ba3919adccceca1acaa98905faa",
+          "score": 331,
+          "expected": false,
+          "flagged": true,
+          "algorithm": "DCT blocks"
+        },
+        {
+          "path": "portrait-recompressed.jpg",
+          "label": "benign",
+          "source": "portrait",
+          "quality": 70,
+          "sha256": "3105a9b4359eb363bc341d6a8ac8fdb9873019995e797a337458c3b0ca53e2e5",
+          "score": 354,
+          "expected": false,
+          "flagged": true,
+          "algorithm": "DCT blocks"
+        },
+        {
+          "path": "portrait-copy-move.jpg",
+          "label": "copy-move",
+          "source": "portrait",
+          "quality": 90,
+          "sha256": "0dedcb03b32ae9fe7c7e041fc40e8ee4d5709d2d38ddf13edc8ec75fc36bb3f1",
+          "score": 256,
+          "expected": true,
+          "flagged": true,
+          "algorithm": "DCT blocks"
+        },
+        {
+          "path": "pdftex-reference.jpg",
+          "label": "benign",
+          "source": "pdftex",
+          "origin": "/usr/share/doc/texlive-doc/pdftex/samplepdftex/pic.jpg",
+          "sha256": "a4d15a2c42002e949bb1928f8471ee02b08a8fb89fa047ef0b314be25e66c5a7",
+          "score": 0,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "DCT blocks"
+        },
+        {
+          "path": "pdftex-recompressed.jpg",
+          "label": "benign",
+          "source": "pdftex",
+          "quality": 70,
+          "sha256": "f279b35d0edcfbb4170c978231b24f865c9066c0c2a74ed57a59902f56dc86fe",
+          "score": 0,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "DCT blocks"
+        },
+        {
+          "path": "pdftex-copy-move.jpg",
+          "label": "copy-move",
+          "source": "pdftex",
+          "quality": 90,
+          "sha256": "266bd298f4d561835835842ef3573d31d55c6aecf0daa963c7fb7cc570f76a01",
+          "score": 48,
+          "expected": true,
+          "flagged": true,
+          "algorithm": "DCT blocks"
+        }
+      ]
+    },
+    "ela": {
+      "threshold": 4.0,
+      "metrics": {
+        "TP": 0,
+        "TN": 4,
+        "FP": 0,
+        "FN": 2,
+        "false positive rate": 0.0,
+        "recall": 0.0,
+        "precision": null,
+        "accuracy": 0.666667
+      },
+      "samples": [
+        {
+          "path": "portrait-reference.jpg",
+          "label": "genuine",
+          "source": "portrait",
+          "origin": "/usr/share/doc/texlive-doc/dvipdfm/mwicks.jpeg",
+          "sha256": "9a21941c5760c2e469ddf90638dbae0cae4f5ba3919adccceca1acaa98905faa",
+          "score": 1.514,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "ela"
+        },
+        {
+          "path": "portrait-recompressed.jpg",
+          "label": "benign",
+          "source": "portrait",
+          "quality": 70,
+          "sha256": "3105a9b4359eb363bc341d6a8ac8fdb9873019995e797a337458c3b0ca53e2e5",
+          "score": 0.718,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "ela"
+        },
+        {
+          "path": "portrait-copy-move.jpg",
+          "label": "copy-move",
+          "source": "portrait",
+          "quality": 90,
+          "sha256": "0dedcb03b32ae9fe7c7e041fc40e8ee4d5709d2d38ddf13edc8ec75fc36bb3f1",
+          "score": 0.227,
+          "expected": true,
+          "flagged": false,
+          "algorithm": "ela"
+        },
+        {
+          "path": "pdftex-reference.jpg",
+          "label": "benign",
+          "source": "pdftex",
+          "origin": "/usr/share/doc/texlive-doc/pdftex/samplepdftex/pic.jpg",
+          "sha256": "a4d15a2c42002e949bb1928f8471ee02b08a8fb89fa047ef0b314be25e66c5a7",
+          "score": 1.796,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "ela"
+        },
+        {
+          "path": "pdftex-recompressed.jpg",
+          "label": "benign",
+          "source": "pdftex",
+          "quality": 70,
+          "sha256": "f279b35d0edcfbb4170c978231b24f865c9066c0c2a74ed57a59902f56dc86fe",
+          "score": 1.133,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "ela"
+        },
+        {
+          "path": "pdftex-copy-move.jpg",
+          "label": "copy-move",
+          "source": "pdftex",
+          "quality": 90,
+          "sha256": "266bd298f4d561835835842ef3573d31d55c6aecf0daa963c7fb7cc570f76a01",
+          "score": 0.71,
+          "expected": true,
+          "flagged": false,
+          "algorithm": "ela"
+        }
+      ]
+    },
+    "noise": {
+      "threshold": 5.0,
+      "metrics": {
+        "TP": 2,
+        "TN": 4,
+        "FP": 0,
+        "FN": 0,
+        "false positive rate": 0.0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "accuracy": 1.0
+      },
+      "samples": [
+        {
+          "path": "portrait-reference.jpg",
+          "label": "genuine",
+          "source": "portrait",
+          "origin": "/usr/share/doc/texlive-doc/dvipdfm/mwicks.jpeg",
+          "sha256": "9a21941c5760c2e469ddf90638dbae0cae4f5ba3919adccceca1acaa98905faa",
+          "score": 1.266,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "noise"
+        },
+        {
+          "path": "portrait-recompressed.jpg",
+          "label": "benign",
+          "source": "portrait",
+          "quality": 70,
+          "sha256": "3105a9b4359eb363bc341d6a8ac8fdb9873019995e797a337458c3b0ca53e2e5",
+          "score": 1.639,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "noise"
+        },
+        {
+          "path": "portrait-noise.jpg",
+          "label": "noise",
+          "source": "portrait",
+          "quality": 90,
+          "sha256": "7a5718ab16ee91a7e7a26715bbee9b56d657078dda87710fa24302cac78859bd",
+          "score": 10.427,
+          "expected": true,
+          "flagged": true,
+          "algorithm": "noise"
+        },
+        {
+          "path": "pdftex-reference.jpg",
+          "label": "benign",
+          "source": "pdftex",
+          "origin": "/usr/share/doc/texlive-doc/pdftex/samplepdftex/pic.jpg",
+          "sha256": "a4d15a2c42002e949bb1928f8471ee02b08a8fb89fa047ef0b314be25e66c5a7",
+          "score": 4.402,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "noise"
+        },
+        {
+          "path": "pdftex-recompressed.jpg",
+          "label": "benign",
+          "source": "pdftex",
+          "quality": 70,
+          "sha256": "f279b35d0edcfbb4170c978231b24f865c9066c0c2a74ed57a59902f56dc86fe",
+          "score": 4.969,
+          "expected": false,
+          "flagged": false,
+          "algorithm": "noise"
+        },
+        {
+          "path": "pdftex-noise.jpg",
+          "label": "noise",
+          "source": "pdftex",
+          "quality": 90,
+          "sha256": "a1de09c142feab9cae2bb942da46f55660afc804da1a4f59ca25eb165796ed6e",
+          "score": 12.544,
+          "expected": true,
+          "flagged": true,
+          "algorithm": "noise"
+        }
+      ]
+    }
+  },
+  "skipped": [
+    {
+      "path": "portrait-copy-move.jpg",
+      "method": "noise",
+      "reason": "outside target label"
+    },
+    {
+      "path": "portrait-noise.jpg",
+      "method": "clone",
+      "reason": "outside target label"
+    },
+    {
+      "path": "portrait-noise.jpg",
+      "method": "ela",
+      "reason": "outside target label"
+    },
+    {
+      "path": "pdftex-copy-move.jpg",
+      "method": "noise",
+      "reason": "outside target label"
+    },
+    {
+      "path": "pdftex-noise.jpg",
+      "method": "clone",
+      "reason": "outside target label"
+    },
+    {
+      "path": "pdftex-noise.jpg",
+      "method": "ela",
+      "reason": "outside target label"
+    }
+  ]
+}

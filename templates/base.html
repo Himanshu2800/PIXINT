@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PIXINT{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<header class="top d-flex"><a class="brand" href="{{ url_for('dashboard') }}"><span class="mark" aria-hidden="true"></span>PIXINT</a>
+{% if session.user %}<nav><a href="{{ url_for('dashboard') }}">Cases</a><span>{{ session.user }}</span><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="quiet">Sign out</button></form></nav>{% endif %}
+</header>
+<main class="container-fluid px-0">
+{% for message in get_flashed_messages() %}<p class="flash" role="status">{{ message }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% macro pairs(mapping) %}
+<dl>{% for label, value in mapping.items() %}<div><dt>{{ label }}</dt><dd>{% if value is mapping or (value is iterable and value is not string) %}<pre>{{ value|tojson(indent=2) }}</pre>{% else %}{{ value }}{% endif %}</dd></div>{% endfor %}</dl>
+{% endmacro %}
+{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% macro image(kind, label, evidence_id=item.id) %}<figure><a href="{{ url_for('asset', evidence_id=evidence_id, kind=kind) }}" target="_blank" rel="noopener"><img loading="lazy" src="{{ url_for('asset', evidence_id=evidence_id, kind=kind) }}" alt="{{ label }}"></a><figcaption>{{ label }}</figcaption></figure>{% endmacro %}
+{% macro history_entry(event, evidence_id, expanded=false) %}
+<details {% if expanded %}open{% endif %}><summary>{{ event.action }} <small>{{ event.created }}</small></summary>
+{% if 'findings' in event.data %}{{ pairs(event.data.findings) }}
+{% if event.data.reproducibility %}<details><summary>Run provenance</summary>{{ pairs(event.data.reproducibility) }}</details>{% endif %}
+{% if event.run %}<div class="visuals">
+{% if event.action == 'Error level analysis' %}{{ image('preview', 'Working image', evidence_id) }}{% endif %}
+{% for label in event.data.images %}{% set file = url_for('result', evidence_id=evidence_id, run=event.run, index=loop.index0) %}<figure><a href="{{ file }}" target="_blank" rel="noopener"><img loading="lazy" src="{{ file }}" alt="{{ label }}"></a><figcaption>{{ label }}</figcaption></figure>{% endfor %}
+</div>{% endif %}
+{% elif event.data %}{{ pairs(event.data) }}{% endif %}</details>
+{% endmacro %}
+{% macro histogram(info, name) %}
+<canvas width="680" height="220" data-series="{{ info.histogram|tojson|forceescape }}" aria-label="Histogram of pixel intensities for {{ name }}" role="img"></canvas>
+{% endmacro %}
+{% macro thumbnail(info, evidence_id) %}
+{% if info.thumbnail.dimensions %}{{ image('thumbnail', 'Embedded thumbnail', evidence_id) }}<small>{{ info.thumbnail.dimensions|join(' × ') }} px</small>{% else %}{{ info.thumbnail.status }}{% endif %}
+{% endmacro %}
+{% macro location_map(location, name) %}
+{% if location %}
+<div class="location-map">
+{% if location.embed %}<button type="button" class="quiet" data-map="{{ location.embed }}" data-map-title="Recorded location for {{ name }}" hidden>Load map</button>{% endif %}
+<a href="{{ location.detail }}" target="_blank" rel="noopener noreferrer">Open in OpenStreetMap</a>
+<small>Embedded coordinates can be edited.</small>
+</div>
+{% else %}<span>No valid GPS coordinates embedded.</span>{% endif %}
+{% endmacro %}
+{% macro comparison_rows(left, right, keys) %}
+{% set labels = {'format':'Format','width':'Width (px)','height':'Height (px)','mode':'Color mode','frames':'Frames','size':'Size (bytes)','sha256':'SHA-256','working_sha256':'Working SHA-256','md5':'MD5','phash':'pHash','missing':'Missing EXIF fields','source':'Original image URL','page':'Public webpage','observed':'Observation date','description':'Source description','notes':'Investigator notes'} %}
+{% for key in keys %}<tr><th scope="row">{{ labels.get(key, key) }}</th>{{ comparison_cell(left, key) }}{{ comparison_cell(right, key) }}</tr>{% endfor %}
+{% endmacro %}
+{% macro comparison_cell(fields, key) %}
+<td>{% if key not in fields.keys() or fields[key] is none or fields[key] == '' %}—{% elif fields[key] is mapping or (fields[key] is iterable and fields[key] is not string) %}<pre>{{ fields[key]|tojson(indent=2) }}</pre>{% else %}{{ fields[key] }}{% endif %}</td>
+{% endmacro %}
+{% macro comparison_group(title, left, right) %}
+<tr><th colspan="3" class="comparison-group">{{ title }}</th></tr>
+{{ comparison_rows(left, right, (left.keys()|list + right.keys()|list)|unique|sort) }}
+{% if not left and not right %}<tr><th scope="row">Availability</th><td>—</td><td>—</td></tr>{% endif %}
+{% endmacro %}
+{% block title %}{{ item.filename }} · PIXINT{% endblock %}
+{% block body %}
+<div class="hero evidence-head">
+<div><p class="eyebrow"><a href="{{ url_for('dashboard') }}">Investigations</a> / <a href="{{ url_for('case_view', case_id=case.id) }}">{{ case.title }}</a></p>
+<h1>{{ item.filename }}</h1><p>{{ data.format }} · {{ data.width }} × {{ data.height }} px · {{ data.size }} bytes</p></div>
+<div class="actions"><a class="button quiet" href="{{ url_for('export', evidence_id=item.id, kind='json') }}">Export JSON</a><a class="button" href="{{ url_for('export', evidence_id=item.id, kind='pdf') }}">Export PDF</a></div>
+</div>
+<nav class="anchors"><a href="#analysis">Examine</a><a href="#overview">Overview</a><a href="#compare">Compare</a><a href="#provenance">Provenance</a><a href="#history">History</a></nav>
+<section class="panel workbench" id="analysis" data-viewer>
+<div class="section-head"><h2>Image examination</h2><a href="{{ url_for('asset', evidence_id=item.id, kind='original') }}">Download original</a></div>
+<div class="workbench-grid">
+<div class="inspection">
+<figure>
+<div class="zoom-viewport" id="evidence-preview" tabindex="0" role="region" aria-label="Evidence image">
+<img src="{{ url_for('asset', evidence_id=item.id, kind='preview') }}" alt="Evidence preview" draggable="false">
+</div>
+<figcaption data-image-status role="status">Working image preview</figcaption>
+</figure>
+<div class="zoom" data-interactive hidden>
+<label for="preview-zoom">View zoom</label>
+<input id="preview-zoom" type="range" min="100" max="400" step="10" value="100" data-zoom aria-controls="evidence-preview">
+<output for="preview-zoom">100%</output>
+</div>
+</div>
+<aside class="inspection-tools" aria-label="Image examination tools">
+<div class="stack" data-interactive hidden>
+<label for="image-layer">Image layer</label>
+<select id="image-layer" data-layer>
+<option value="{{ url_for('asset', evidence_id=item.id, kind='working') }}">Working image</option>
+{% for event in history if event.run and event.action != 'Image comparison' %}
+<optgroup label="{{ event.action }} · {{ event.created }}">
+{% for label in event.data.images %}
+<option value="{{ url_for('result', evidence_id=item.id, run=event.run, index=loop.index0) }}"{% if active_run and active_run.run == event.run and loop.first %} selected{% endif %}>{{ label|replace('_', ' ')|capitalize }}</option>
+{% endfor %}
+</optgroup>
+{% endfor %}
+</select>
+<button type="button" class="quiet" data-layer-toggle hidden>Show working image</button>
+<label for="lens-zoom">Pixel magnification</label>
+<select id="lens-zoom" data-lens-zoom>
+<option value="4">4×</option><option value="8" selected>8×</option><option value="16">16×</option><option value="24">24×</option>
+</select>
+<label for="lens-enhancement">Lens enhancement</label>
+<select id="lens-enhancement" data-enhancement>
+<option value="none">Original colors</option><option value="contrast">Auto contrast</option>
+<option value="channels">Auto contrast by channel</option><option value="equalize">Histogram equalization</option>
+</select>
+<canvas width="240" height="160" data-lens role="img" aria-label="Magnified source pixels"></canvas>
+<div class="lens-readout" data-pixel>Move over the image to inspect pixels.</div>
+<small>Click or tap to pin. Use arrow keys with the image focused to move one pixel. Escape resumes hover.</small>
+</div>
+<div class="stack analysis-controls">
+<label for="analysis-tool" data-interactive hidden>Analysis tool</label>
+<select id="analysis-tool" data-tool-select data-interactive hidden>
+{% for method, info in methods.items() if method != 'thumbnail' or data.thumbnail.dimensions %}
+<option value="{{ method }}"{% if active_parameters.get("method") == method %} selected{% endif %}>{{ info[0] }}</option>
+{% endfor %}
+<option value="ai-pixels">AI generation pixel analysis</option>
+</select>
+<small data-preview-status data-interactive role="status" hidden></small>
+<div class="methods">
+<form method="post" action="{{ url_for('run_analysis', evidence_id=item.id, method='ai-pixels') }}" class="tool stack" data-method="ai-pixels">
+{{ token() }}<h3>AI generation pixel analysis</h3>
+<p>Score image pixels with the local Community Forensics classifier. Requires the one-time AI detector setup.</p>
+<button>Run pixel detector</button>
+</form>
+{% for method, info in methods.items() %}
+<form method="post" action="{{ url_for('run_analysis', evidence_id=item.id, method=method) }}" class="tool stack" data-method="{{ method }}" data-preview-url="{{ url_for('preview_analysis', evidence_id=item.id, method=method) }}">
+{{ token() }}<h3>{{ info[0] }}</h3><p>{{ info[1] }}</p>
+{% if method == 'thumbnail' and not data.thumbnail.dimensions %}
+<small>No embedded thumbnail available</small>
+{% else %}
+{% if method == 'ela' and data.format != 'JPEG' %}<small>Uses a new JPEG encoding of this image.</small>{% endif %}
+{% if method == 'levels' %}<small>Scroll over the image to move the intensity range.</small>{% endif %}
+{% if method in ('pca', 'gradient') %}
+<label data-interactive hidden>Preview layer
+<select name="preview_view">
+{% for label in (['PC 1', 'PC 2', 'PC 3'] if method == 'pca' else ['Horizontal', 'Vertical', 'Magnitude']) %}
+<option value="{{ loop.index0 }}">{{ label }}</option>
+{% endfor %}
+</select>
+</label>
+{% endif %}
+{% for name, (label, choices) in filters.get(method, {}).items() %}
+<label>{{ label }}
+<select name="{{ name }}">
+{% for value, caption in choices.items() %}
+<option value="{{ value }}"{% if active_parameters.get("method") == method and active_parameters.get(name) == value %} selected{% endif %}>{{ caption }}</option>
+{% endfor %}
+</select>
+</label>
+{% endfor %}
+{% set sliders = settings[method] %}
+{% if method == 'levels' %}
+{% set low = active_parameters.get('low', 112) %}
+{% set high = active_parameters.get('high', 144) %}
+{% set sliders = {'sweep_center': ('Sweep position', 0, 255, (low + high) // 2),
+                  'sweep_width': ('Width', 1, 255, high - low),
+                  'opacity': settings[method]['opacity']} %}
+{% endif %}
+{% for name, (label, minimum, maximum, default) in sliders.items() %}
+{% set value = active_parameters.get(name, default) if active_parameters.get("method") == method else default %}
+<div class="analysis-slider">
+<label for="setting-{{ method }}-{{ name }}">{{ label }}</label>
+<output for="setting-{{ method }}-{{ name }}">{{ value }}</output>
+<input id="setting-{{ method }}-{{ name }}" name="{{ name }}" type="range" min="{{ minimum }}" max="{{ maximum }}" value="{{ value }}" data-setting>
+</div>
+{% endfor %}
+<button>Run analysis</button>
+{% endif %}
+</form>{% endfor %}</div></div>
+{% if active_run and active_run.data.findings %}
+<details>
+<summary>Run findings</summary>
+{{ pairs(active_run.data.findings) }}
+</details>
+{% endif %}
+</aside>
+</div>
+</section>
+<div class="layout evidence-layout block" id="overview">
+<section class="panel"><h2>File integrity</h2><p>Original SHA-256 check <strong>{{ integrity.status }}</strong></p>
+{{ pairs({'Evidence ID':item.id,'Ingested (UTC)':item.created,'Color mode':data.mode,'Frames':data.frames,'SHA-256':data.sha256,'MD5':data.md5,'pHash':data.phash}) }}
+<form method="post" action="{{ url_for('run_analysis', evidence_id=item.id, method='integrity') }}">{{ token() }}<button class="quiet">Verify original hash</button></form>
+</section>
+<section class="panel"><h2>Metadata and location</h2>
+{% if data.missing %}<p>Missing EXIF fields · {{ data.missing|join(', ') }}</p>{% endif %}
+{% if data.gps %}{{ pairs(data.gps) }}{% else %}<p>GPS metadata is unavailable.</p>{% endif %}
+{{ location_map(location, item.filename) }}
+<details><summary>Image metadata</summary>{{ pairs(data.metadata) if data.metadata else 'No metadata fields found.' }}</details>
+<form method="post" action="{{ url_for('run_analysis', evidence_id=item.id, method='strings') }}">{{ token() }}<button class="quiet">Extract strings</button></form>
+<details><summary>JPEG structure</summary>{{ pairs(data.jpeg) if data.jpeg else 'Available for JPEG evidence.' }}</details>
+</section>
+<section class="panel"><h2>Histogram</h2>{{ histogram(data, item.filename) }}<p class="legend"><span>Red</span><span>Green</span><span>Blue</span><span>Luminance</span></p>
+<h3>Embedded thumbnail</h3>
+{% if data.thumbnail.dimensions %}<p>{{ data.thumbnail.dimensions|join(' × ') }} px compared with {{ data.width }} × {{ data.height }} px</p><div class="visuals">{{ image('thumbnail', 'Embedded thumbnail') }}{{ image('preview', 'Full image preview') }}</div>{% else %}<p>{{ data.thumbnail.status }}</p>{% endif %}
+</section>
+</div>
+<section class="panel block" id="compare"><h2>Compare evidence</h2>
+{% if comparison %}
+{% set other = comparison.item %}
+{% set right = comparison.data %}
+<div class="comparison-controls">
+<form method="get" action="{{ url_for('evidence_view', evidence_id=item.id, _anchor='compare') }}" class="stack">
+<label>Compare with<select name="other">{% for candidate in others %}<option value="{{ candidate.id }}"{% if candidate.id == other.id %} selected{% endif %}>{{ candidate.filename }}</option>{% endfor %}</select></label>
+<button class="quiet">Show selected evidence</button>
+</form>
+<form method="post" action="{{ url_for('compare', evidence_id=item.id) }}" class="stack">{{ token() }}
+<input type="hidden" name="other" value="{{ other.id }}">
+<label>Overlay opacity (%)<input name="alpha" type="number" min="0" max="100" value="{{ comparison.result.data.reproducibility.get('parameters', {}).get('alpha', 50) if comparison.result and comparison.result.data.reproducibility else 50 }}" required></label>
+<button>Compare pixels</button>
+</form>
+</div>
+<div class="comparison-scroll" tabindex="0" role="region" aria-label="Side-by-side evidence comparison">
+<table class="comparison-table">
+<colgroup><col class="comparison-label"><col><col></colgroup>
+<thead><tr><th scope="col">Field</th><th scope="col">{{ item.filename }}</th><th scope="col"><a href="{{ url_for('evidence_view', evidence_id=other.id) }}">{{ other.filename }}</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Preview</th><td>{{ image('preview', item.filename) }}</td><td>{{ image('preview', other.filename, other.id) }}</td></tr>
+{{ comparison_rows({'Evidence ID':item.id,'Ingested (UTC)':item.created}, {'Evidence ID':other.id,'Ingested (UTC)':other.created}, ['Evidence ID','Ingested (UTC)']) }}
+{{ comparison_rows(data, right, ['format','width','height','mode','frames','size','sha256','working_sha256','md5','phash','missing']) }}
+<tr><th scope="row">Recorded location</th><td>{{ location_map(location, item.filename) }}</td><td>{{ location_map(comparison.location, other.filename) }}</td></tr>
+{{ comparison_group('GPS metadata', data.gps, right.gps) }}
+{{ comparison_group('Image metadata', data.metadata, right.metadata) }}
+{{ comparison_group('JPEG structure', data.jpeg, right.jpeg) }}
+<tr><th scope="row">Histogram <small>Red, green, blue, luminance</small></th><td>{{ histogram(data, item.filename) }}</td><td>{{ histogram(right, other.filename) }}</td></tr>
+<tr><th scope="row">Embedded thumbnail</th><td>{{ thumbnail(data, item.id) }}</td><td>{{ thumbnail(right, other.id) }}</td></tr>
+{{ comparison_rows(item, other, ['source','page','observed','description','notes']) }}
+<tr><th scope="row">Evidence history</th>
+<td>{% for event in history %}{{ history_entry(event, item.id) }}{% else %}—{% endfor %}</td>
+<td>{% for event in comparison.history %}{{ history_entry(event, other.id) }}{% else %}—{% endfor %}</td></tr>
+</tbody>
+</table>
+</div>
+{% if comparison.result %}<h3>Latest pixel comparison</h3>{{ history_entry(comparison.result, item.id, true) }}{% endif %}
+{% else %}<p>Upload a second image to this case to compare evidence.</p>{% endif %}
+</section>
+<section class="panel block" id="provenance"><h2>Provenance and notes</h2>
+<div class="actions">
+<form method="post" action="{{ url_for('run_analysis', evidence_id=item.id, method='credentials') }}">{{ token() }}<button class="quiet">Inspect Content Credentials</button></form>
+<form method="post" action="{{ url_for('run_analysis', evidence_id=item.id, method='generation') }}">{{ token() }}<button class="quiet">Check AI source declarations</button></form>
+{% for service, label in [('lens', 'Google Lens'), ('tineye', 'TinEye')] %}<form method="post" target="_blank" rel="noopener noreferrer" action="{{ url_for('reverse_search', evidence_id=item.id, service=service) }}">{{ token() }}<button class="quiet">{{ label }}</button></form>{% endfor %}
+</div>
+<p>Reverse search opens an external service. You choose whether to upload an image there.</p>
+<form method="post" class="stack">{{ token() }}
+<div class="fields"><label>Original image URL<input name="source" type="url" value="{{ item.source }}"></label><label>Public webpage<input name="page" type="url" value="{{ item.page }}"></label></div>
+<label>Observation date<input name="observed" type="date" value="{{ item.observed }}"></label>
+<label>Source description<textarea name="description" maxlength="12000">{{ item.description }}</textarea></label>
+<label>Investigator notes<textarea name="notes" maxlength="12000">{{ item.notes }}</textarea></label><button>Save observations</button>
+</form></section>
+<section class="panel block" id="history"><h2>Evidence history</h2>
+{% if summary %}<h3>Latest observations</h3>{{ pairs(summary) }}{% endif %}
+{% for event in history %}{{ history_entry(event, item.id, loop.first) }}{% endfor %}
+</section>
+{% endblock %}
