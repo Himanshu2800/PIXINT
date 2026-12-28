@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e10">
+  <meta name="description" content="PIXINT Web is a browser-local image forensics workspace with hashes, metadata, geolocation, pixel analysis, and provenance inspection.">
+  <title>PIXINT — Private Image Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="empty.css">
+  <link rel="stylesheet" href="refine.css">
+  <link rel="stylesheet" href="premium.css">
+  <link rel="stylesheet" href="product.css">
+  <link rel="stylesheet" href="readability.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="appNavigation"><span></span><span></span><span></span></button>
+    <a class="brand" href="#workspace" data-app-page="workspace" aria-label="PIXINT home">
+      <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+      <span class="brand-name">PIXINT<span>IMAGE INTELLIGENCE</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="private-pill"><i aria-hidden="true"></i> PRIVATE BY DESIGN</span>
+      <a class="source-link" href="https://github.com/Himanshu2800/PIXINT" target="_blank" rel="noopener noreferrer">SOURCE <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <aside id="appNavigation" class="app-navigation" aria-label="PIXINT application navigation">
+      <div class="nav-session"><span class="eyebrow">INVESTIGATION / 01</span><strong>Local session</strong><span class="session-live"><i></i> PRIVATE WORKSPACE</span></div>
+      <nav class="app-nav-links">
+        <a class="app-nav-link is-current" href="#workspace" data-page="workspace" aria-current="page"><span class="nav-glyph">⌂</span>Workspace</a>
+        <a class="app-nav-link" href="#evidence" data-page="evidence"><span class="nav-glyph">▧</span>Evidence <b id="navEvidenceCount">00</b></a>
+        <a class="app-nav-link" href="#analysis" data-page="analysis"><span class="nav-glyph">◎</span>Image analysis</a>
+        <a class="app-nav-link" href="#metadata" data-page="metadata"><span class="nav-glyph">⌕</span>Metadata &amp; provenance</a>
+        <a class="app-nav-link" href="#comparison" data-page="comparison"><span class="nav-glyph">⧉</span>Comparison</a>
+        <a class="app-nav-link" href="#history" data-page="history"><span class="nav-glyph">◷</span>Analysis history</a>
+        <a class="app-nav-link" href="#reports" data-page="reports"><span class="nav-glyph">↓</span>Reports &amp; export</a>
+      </nav>
+      <div class="nav-session-stats"><div class="eyebrow">CURRENT SESSION</div><div><span>Evidence files</span><strong id="navEvidenceTotal">00</strong></div><div><span>Analyses completed</span><strong id="navAnalysisTotal">00</strong></div></div>
+      <div class="nav-privacy"><span class="privacy-lock">⌑</span><div><strong>Local processing</strong><span>Files remain in this browser tab.</span></div><i></i></div>
+    </aside>
+    <button id="navScrim" class="nav-scrim" type="button" aria-label="Close navigation" tabindex="-1"></button>
+    <div class="app-main">
+    <section id="workspaceHome" class="workspace-intro">
+      <div><div class="eyebrow">PIXINT / IMAGE INTELLIGENCE</div><h1>Look closer. <em>Keep it local.</em></h1><p>Inspect, compare, and investigate digital images in a private browser workspace. Evidence is not uploaded to a PIXINT server.</p></div>
+      <div class="intro-status"><span class="intro-orbit"><i></i></span><div><span>WORKSPACE STATUS</span><strong>READY FOR EVIDENCE</strong><small>LOCAL BROWSER PROCESSING</small></div></div>
+    </section>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PIXINT / WEB WORKSPACE</div>
+        <h1>Look closer.<br><em>Keep it local.</em></h1>
+        <p>Inspect hashes, image signals, metadata, GPS tags, and provenance. Your evidence stays in this browser—PIXINT does not upload or store your files.</p>
+        <div class="hero-facts">
+          <div><span class="fact-dot"></span><span>ON-DEVICE ANALYSIS</span></div>
+          <div><span>SHA-256 / MD5 / pHASH</span><span>FILE &amp; VISUAL FINGERPRINTS</span></div>
+          <div><span>EXIF / GPS / C2PA</span><span>METADATA &amp; CREDENTIALS</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-core"><span class="core-cross">＋</span><span class="core-label">PIXEL<br>FIELD</span></div>
+        <div class="visual-coordinate coordinate-a">37° 46′ 49.3″ N<br>122° 25′ 09.6″ W</div>
+        <div class="visual-coordinate coordinate-b">SIGNAL / 01<br>LOCAL SESSION</div>
+        <div class="visual-scanline"></div>
+      </div>
+    </section>
+
+    <section class="ingest-panel" aria-labelledby="ingest-title">
+      <div class="section-head">
+        <div><div class="eyebrow">01 / INTAKE</div><h2 id="ingest-title">Bring an image into the workspace.</h2></div>
+        <div class="intake-note"><span class="secure-icon" aria-hidden="true">⌑</span><span>LOCAL BROWSER MEMORY<br><b>NO SERVER TRANSFER</b></span></div>
+      </div>
+      <div id="dropzone" class="dropzone" tabindex="0" role="group" aria-label="Choose images or drop them here">
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,.jpg,.jpeg,.png,.webp,.gif,.tif,.tiff" multiple hidden>
+        <div class="drop-icon" aria-hidden="true"><span>＋</span></div>
+        <div class="drop-copy"><strong>Drop image evidence here</strong><span>or choose files from this device</span></div>
+        <button id="pickButton" class="button button-primary" type="button">CHOOSE FILES <span aria-hidden="true">↗</span></button>
+        <div class="drop-limits">JPEG · PNG · WEBP · GIF · TIFF <i></i> 25 MB PER FILE <i></i> 24 MP MAX</div>
+      </div>
+      <p id="appStatus" class="app-status" role="status" aria-live="polite">Ready for a local analysis session.</p>
+    </section>
+
+    <section id="evidenceQueue" class="workbench" aria-label="Image analysis workspace">
+      <aside class="evidence-rail">
+        <div class="rail-heading"><div><div class="eyebrow">SESSION / 01</div><h2>Evidence queue</h2></div><span id="queueCount" class="queue-count">00</span></div>
+        <div id="queue" class="queue-list"><div class="queue-empty"><span>◎</span><p>Your selected images<br>will appear here.</p></div></div>
+        <button id="clearButton" class="text-button" type="button" disabled>CLEAR SESSION <span aria-hidden="true">×</span></button>
+        <div class="rail-note"><span class="rail-note-mark">i</span><p>This session exists only in the current tab. Refreshing or closing it clears the queue.</p></div>
+      </aside>
+
+      <section id="analysisPanel" class="analysis-panel" hidden aria-labelledby="fileTitle">
+        <div class="analysis-topline">
+          <div><div class="eyebrow">02 / LIVE ANALYSIS</div><h2 id="fileTitle">Select an image</h2></div>
+          <div class="analysis-actions"><span class="analysis-state-stack"><span id="analysisState" class="analysis-state"><i></i> WAITING</span><small id="analysisStage">Choose an image to begin.</small></span><button id="exportButton" class="button button-secondary" type="button" disabled>EXPORT JSON <span aria-hidden="true">↓</span></button></div>
+        </div>
+        <div id="analysisError" class="analysis-error" role="alert" hidden></div>
+        <div id="analysisPhaseCard" class="analysis-phase" aria-live="polite" hidden><span class="analysis-phase-orbit" aria-hidden="true"></span><div><span class="eyebrow">LOCAL ANALYSIS / IN PROGRESS</span><h3 id="analysisPhaseTitle">Preparing image</h3><p id="analysisPhaseText">The browser is checking and decoding this file.</p><div id="analysisPhaseSteps" class="analysis-phase-steps"><span>VALIDATE</span><i></i><span>SAMPLE</span><i></i><span>FINGERPRINT</span></div></div></div>
+        <div id="analysisContent" class="analysis-grid" hidden>
+          <article class="image-card">
+            <div class="card-top"><span class="card-label">SOURCE VIEW</span><span id="previewBadge" class="view-badge">LOCAL FILE</span></div>
+            <div class="image-stage" id="imageStage"><img id="previewImage" alt="Selected image preview"><canvas id="viewerAnalysisCanvas" aria-label="Selected forensic analysis view" hidden></canvas><div class="image-grid" aria-hidden="true"></div><span class="image-corner corner-tl"></span><span class="image-corner corner-br"></span><span id="panHint" class="pan-hint">DRAG TO PAN</span></div>
+            <div class="viewer-layer-control"><div><span class="small-label">MAIN VIEWER</span><small id="viewerLayerState">SOURCE IMAGE</small></div><label for="viewerLayer">DISPLAY<select id="viewerLayer"><option value="source">Source image</option><option value="ela" disabled>JPEG residual</option><option value="clone" disabled>Clone detection</option><option value="noise" disabled>Noise residual</option><option value="pca" disabled>PCA projection</option><option value="sobel" disabled>Sobel edge map</option><option value="levels" disabled>Level sweep</option><option value="magnifier">Magnifier crop</option></select></label></div>
+            <div class="viewer-controls" aria-label="Image viewer controls"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><input id="viewerZoom" type="range" min="100" max="400" step="25" value="100" aria-label="Image zoom"><button id="zoomIn" type="button" aria-label="Zoom in">+</button><output id="viewerZoomValue">100%</output><button id="fitImage" class="fit-control" type="button">FIT</button></div>
+            <div class="file-title-row"><div><span class="small-label">FILENAME</span><strong id="metaName">—</strong></div><span class="file-state"><i></i> ORIGINAL BYTES UNCHANGED</span></div>
+            <div class="metadata-grid">
+              <div><span>FORMAT</span><strong id="metaType">—</strong></div>
+              <div><span>FILE SIZE</span><strong id="metaSize">—</strong></div>
+              <div><span>DIMENSIONS</span><strong id="metaDimensions">—</strong></div>
+              <div><span>MODIFIED</span><strong id="metaModified">—</strong></div>
+            </div>
+            <div id="hashBlock" class="hash-block"><div class="hash-head"><span>SHA-256 / INTAKE HASH</span><span id="hashState">CALCULATING</span></div><code id="metaHash">Calculating locally…</code><div class="hash-extra"><div><span>MD5 / FILE IDENTITY</span><code id="metaMd5">Calculating locally…</code></div><div><span>PERCEPTUAL HASH / VISUAL SIGNAL</span><code id="metaPhash">Calculating locally…</code></div><p id="phashComparison">Add more images to compare their perceptual hashes.</p></div></div>
+          </article>
+
+          <article class="signals-card">
+            <div class="card-top"><span class="card-label">PIXEL SIGNALS</span><span class="live-chip"><i></i> LIVE</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span>MEAN LUMINANCE</span><strong id="metricLuminance">—</strong><small>0–255 scale</small></div>
+              <div class="metric"><span>TONAL DEVIATION</span><strong id="metricDeviation">—</strong><small>standard deviation</small></div>
+              <div class="metric"><span>SHANNON ENTROPY</span><strong id="metricEntropy">—</strong><small>luminance · bits</small></div>
+              <div class="metric"><span>EDGE RESPONSE</span><strong id="metricEdges">—</strong><small>sampled pixel pairs</small></div>
+              <div class="metric metric-wide"><span>EXTREME TONE CLIPPING</span><strong id="metricClipping">—</strong><div class="clip-track"><span id="clipLow"></span><span id="clipHigh"></span></div><small>near-black / near-white pixel share</small></div>
+            </div>
+            <div class="histogram-block"><div class="histogram-head"><span>RGB INTENSITY DISTRIBUTION</span><span>64 BINS / NORMALIZED</span></div><canvas id="histogram" width="640" height="160" role="img" aria-label="RGB intensity histogram"></canvas><div class="histogram-axis"><span>0 / DARK</span><span>128 / MID</span><span>255 / LIGHT</span></div></div>
+            <div class="signal-reading"><span class="reading-mark">↗</span><div><strong>MEASUREMENTS, NOT VERDICTS</strong><p id="signalSummary">Select an image to calculate pixel-level measurements.</p></div></div>
+          </article>
+        </div>
+
+        <article id="elaCard" class="ela-card" hidden>
+          <div class="ela-header"><div><div class="eyebrow">03 / OPTIONAL EXPERIMENT</div><h3>JPEG recompression residual</h3><p>A browser-side comparison after JPEG re-encoding. Use it as a visual lead, not proof of editing.</p></div><span class="method-chip">JPEG ONLY / NON-VERDICT</span></div>
+          <div class="ela-controls"><label for="qualityRange">RE-ENCODE QUALITY <output id="qualityValue">80</output></label><input id="qualityRange" type="range" min="50" max="95" value="80"><button id="runElaButton" class="button button-secondary" type="button">RUN COMPARISON <span aria-hidden="true">↗</span></button></div>
+          <div class="ela-result"><div class="ela-canvas-wrap"><canvas id="elaCanvas" width="640" height="400" role="img" aria-label="JPEG recompression difference visualization"></canvas><span id="elaPlaceholder">RESIDUAL VIEW / RUN TO CALCULATE</span></div><div class="ela-readout"><span class="small-label">MEAN ABSOLUTE RESIDUAL</span><strong id="elaScore">—</strong><span class="small-label">OUT OF 255 · DISPLAY GAIN ×4</span><p id="elaStatus">Run the comparison for a JPEG image. Non-JPEG images are not eligible for this experiment.</p><div id="elaRegions" class="region-grid" aria-label="Regional residual values"></div></div></div>
+        </article>
+        <section id="evidenceTools" class="evidence-tools" hidden aria-label="Metadata and provenance inspection">
+          <article class="inspection-card">
+            <div class="inspection-header">
+              <div><div class="eyebrow">04 / FILE METADATA</div><h3>EXIF, IPTC &amp; XMP</h3><p>Read descriptive tags and show an embedded preview when the file contains one.</p></div>
+              <span id="metadataState" class="inspection-state">WAITING</span>
+            </div>
+            <div class="inspection-actions"><button id="inspectMetadataButton" class="button button-secondary" type="button">READ METADATA <span aria-hidden="true">↗</span></button><span>LIBRARY LOADS ON ACTION / IMAGE STAYS LOCAL</span></div>
+            <p id="metadataMessage" class="inspection-message">Metadata inspection has not run yet.</p>
+            <div class="metadata-tools"><label class="metadata-search"><span>⌕</span><input id="metadataSearch" type="search" placeholder="Search metadata tags" aria-label="Search metadata tags"></label><button id="copyMetadataButton" class="small-action" type="button" disabled>COPY TAGS</button></div>
+            <div id="metadataFields" class="metadata-fields" hidden></div>
+            <div id="geoBlock" class="geo-block" hidden><div><span class="small-label">EXIF GPS / RECORDED COORDINATES</span><strong id="geoCoordinates">—</strong><small id="geoAltitude"></small></div><a id="geoMapLink" target="_blank" rel="noopener noreferrer">OPEN IN OPENSTREETMAP ↗</a><p>Coordinates can be edited or absent. Their presence does not establish where the image was captured.</p></div>
+            <div id="thumbnailBlock" class="thumbnail-block" hidden>
+              <div><span class="small-label">EMBEDDED THUMBNAIL / PREVIEW</span><p id="thumbnailMessage">Found inside the selected file.</p><p id="thumbnailComparison">Comparing the embedded preview with the current image…</p><canvas id="thumbnailDifference" width="320" height="220" aria-label="Difference between the main image and its embedded thumbnail"></canvas></div>
+              <img id="thumbnailImage" alt="Thumbnail extracted from the selected image file">
+            </div>
+          </article>
+
+            <article class="inspection-card">
+            <div class="inspection-header">
+              <div><div class="eyebrow">05 / CONTENT PROVENANCE</div><h3>C2PA credentials &amp; AI signals</h3><p>Inspect signed claims and supported AI-related markers found in embedded metadata.</p></div>
+              <span id="c2paState" class="inspection-state">NOT CHECKED</span>
+            </div>
+            <div class="inspection-actions"><button id="inspectC2paButton" class="button button-secondary" type="button">INSPECT CREDENTIALS <span aria-hidden="true">↗</span></button><span>VALIDATION / NO REMOTE MANIFEST FETCH</span></div>
+            <div id="c2paSummary" class="c2pa-summary"><p>Choose “Inspect credentials” to check for an embedded Content Credential.</p></div>
+            <div class="ai-signals-block"><div class="card-top"><span class="card-label">AI PROVENANCE SIGNALS</span><span class="method-chip">SIGNALS / NOT A DETECTOR</span></div><div id="aiSignals" class="ai-signals"><p>Metadata scan has not run yet.</p></div></div>
+            <details id="c2paDetails" class="raw-details" hidden><summary>VIEW MANIFEST STORE JSON</summary><pre id="c2paJson"></pre></details>
+          </article>
+        </section>
+        <section id="analysisToolSection" class="analysis-tool-section" aria-labelledby="toolSectionTitle">
+          <div class="tool-section-head"><div><div class="eyebrow">06 / FORENSIC TOOLS</div><h3 id="toolSectionTitle">Inspect additional image signals.</h3></div><p>Run tools individually. Maps, patterns, and model scores are leads for review, not verdicts.</p></div>
+          <div id="analysisToolGrid" class="analysis-tool-grid">
+            <article class="analysis-tool-card"><div class="tool-card-head"><div><span class="card-label">MAGNIFIER</span><h4>Local pixel inspection</h4></div><span class="inspection-state">HOVER IMAGE</span></div><p>Move across the main viewer to inspect the zoomed crop here. It follows the current display layer without covering the source image.</p><div class="magnifier-controls"><label for="magnification">MAGNIFICATION <output id="magnificationValue">4×</output><input id="magnification" type="range" min="2" max="10" value="4"></label><label for="magnifierEnhancement">ENHANCEMENT<select id="magnifierEnhancement"><option value="none">None</option><option value="contrast">Auto contrast</option><option value="equalize">Histogram equalization</option></select></label></div><canvas id="magnifierCanvas" class="tool-canvas magnifier-canvas" width="480" height="300" aria-label="Magnified image detail"></canvas></article>
+            <article id="jpegTool" class="analysis-tool-card" hidden><div class="tool-card-head"><div><span class="card-label">JPEG STRUCTURE</span><h4>Compression analysis</h4></div><span id="jpegState" class="inspection-state">NOT APPLICABLE</span></div><p id="jpegSummary" class="tool-result-copy">Available for JPEG files.</p><details class="raw-details"><summary>VIEW JPEG MARKER MAP</summary><pre id="jpegMarkers"></pre></details></article>
+            <article class="analysis-tool-card"><div class="tool-card-head"><div><span class="card-label">CLONE DETECTION</span><h4>Repeated regions</h4></div><span id="cloneState" class="inspection-state">READY</span></div><p>Block-DCT similarity and displacement grouping. Repeated textures can occur naturally.</p><button id="runCloneButton" class="button button-secondary" type="button">SCAN FOR MATCHES <span aria-hidden="true">↗</span></button><canvas id="cloneCanvas" class="tool-canvas" width="640" height="400" aria-label="Possible repeated image regions"></canvas><p id="cloneSummary" class="tool-result-copy">Run the scan to look for distant repeated regions.</p></article>
+            <article class="analysis-tool-card"><div class="tool-card-head"><div><span class="card-label">NOISE RESIDUAL</span><h4>High-pass view</h4></div><span id="noiseState" class="inspection-state">READY</span></div><p>Difference from a locally smoothed image, with a regional robust-noise summary.</p><button id="runNoiseButton" class="button button-secondary" type="button">CALCULATE RESIDUAL <span aria-hidden="true">↗</span></button><canvas id="noiseCanvas" class="tool-canvas" width="640" height="400" aria-label="Noise residual visualization"></canvas><p id="noiseSummary" class="tool-result-copy">Run the residual view to inspect fine-scale signal variation.</p></article>
+            <article class="analysis-tool-card"><div class="tool-card-head"><div><span class="card-label">PCA</span><h4>Principal components</h4></div><span id="pcaState" class="inspection-state">READY</span></div><p>RGB color variance projected onto principal axes; component views expose statistical structure.</p><div class="tool-inline-controls"><button id="runPcaButton" class="button button-secondary" type="button">RUN PCA <span aria-hidden="true">↗</span></button><label for="pcaComponent">VIEW <select id="pcaComponent"><option value="0">PC 1</option><option value="1">PC 2</option><option value="2">PC 3</option></select></label></div><canvas id="pcaCanvas" class="tool-canvas" width="640" height="400" aria-label="Principal component image projection"></canvas><p id="pcaSummary" class="tool-result-copy">PCA describes this image’s sampled color variation. It does not identify forgery on its own.</p></article>
+            <article class="analysis-tool-card"><div class="tool-card-head"><div><span class="card-label">SOBEL</span><h4>Edge and gradient map</h4></div><span id="sobelState" class="inspection-state">READY</span></div><p>Horizontal, vertical, and magnitude response to local brightness transitions.</p><button id="runSobelButton" class="button button-secondary" type="button">CALCULATE EDGES <span aria-hidden="true">↗</span></button><canvas id="sobelCanvas" class="tool-canvas" width="640" height="400" aria-label="Sobel edge magnitude map"></canvas><p id="sobelSummary" class="tool-result-copy">Run Sobel to view edge strength across the image.</p></article>
+            <article class="analysis-tool-card"><div class="tool-card-head"><div><span class="card-label">LEVEL SWEEP</span><h4>Intensity range</h4></div><span class="inspection-state">INTERACTIVE</span></div><p>Expand a chosen intensity interval to reveal details compressed into dark or bright tones.</p><div class="levels-controls"><label for="levelLow">LOW <output id="levelLowValue">0</output><input id="levelLow" type="range" min="0" max="254" value="0"></label><label for="levelHigh">HIGH <output id="levelHighValue">255</output><input id="levelHigh" type="range" min="1" max="255" value="255"></label></div><canvas id="levelCanvas" class="tool-canvas" width="640" height="400" aria-label="Interactive intensity level sweep"></canvas><p id="levelSummary" class="tool-result-copy">Move the low and high points to inspect intensity ranges.</p></article>
+            <article class="analysis-tool-card ai-detector-card"><div class="tool-card-head"><div><span class="card-label">AI DETECTOR</span><h4>Community Forensics model</h4></div><span id="aiDetectorState" class="inspection-state">NOT RUN</span></div><p>Runs a browser-side vision model on a square 384 × 384 center crop. First run downloads about 25 MB of model weights; the image itself stays in this tab.</p><button id="runAiDetectorButton" class="button button-secondary" type="button">RUN LOCAL MODEL <span aria-hidden="true">↗</span></button><div id="aiDetectorResult" class="tool-result-copy">Model patterns are fallible and may miss unfamiliar generators or edited images.</div></article>
+          </div>
+        </section>
+        <div id="analysisFootnote" class="analysis-footnote"><span>PIXINT / WEB 0.6</span><span>Browser-side analysis · findings are investigative leads</span><span id="sampleNote">SAMPLE SIZE —</span></div>
+      </section>
+
+      <section id="emptyState" class="empty-workspace">
+        <div class="empty-viewer">
+          <div class="viewer-topline"><span><i></i> PIXINT / EVIDENCE FIELD</span><div><b>SESSION 01</b><b>LOCAL PROCESSING</b></div></div>
+          <div class="empty-center">
+            <div class="empty-visual" aria-hidden="true"><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-ring ring-c"></div><div class="visual-globe"></div><div class="visual-axis axis-a"></div><div class="visual-axis axis-b"></div><div class="visual-sweep"></div><span class="visual-tag tag-a">PIXEL FIELD / 00</span><span class="visual-tag tag-b">AWAITING SOURCE</span><span class="visual-node node-a"></span><span class="visual-node node-b"></span></div>
+            <div class="empty-copy"><div class="eyebrow">WORKSPACE / READY FOR INTAKE</div><h2>Bring the image<br><em>into focus.</em></h2><p>Start a private forensic session. Your image is analyzed in this browser and stays on this device.</p><button id="emptyChoose" class="button button-secondary" type="button">OPEN IMAGE <span aria-hidden="true">↗</span></button><div class="empty-facts"><div><span>01</span><b>SELECT SOURCE</b></div><div><span>02</span><b>RUN SIGNAL TOOLS</b></div><div><span>03</span><b>EXPORT FINDINGS</b></div></div></div>
+          </div>
+          <div class="viewer-bottomline"><span>INPUT STATUS / NO FILE SELECTED</span><span>NO UPLOAD · NO CASE STORAGE</span></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="historyPanel" class="session-panels" aria-label="Analysis history and session report">
+      <article class="session-panel"><div class="session-panel-heading"><div><span class="eyebrow">SESSION / ACTIVITY</span><h2>Analysis history</h2></div><span id="historyCount" class="quiet-count">0 EVENTS</span></div><ol id="historyList" class="history-list"><li class="history-empty">Your local analysis activity will appear here.</li></ol></article>
+      <article id="reportsPanel" class="session-panel report-panel"><div class="session-panel-heading"><div><span class="eyebrow">SESSION / EXPORT</span><h2>Reports &amp; export</h2></div><span class="report-format">JSON / LOCAL</span></div><p>Download a structured record of the active image or the current session. Exports are created and saved by your browser.</p><div class="report-actions"><button id="exportSessionButton" class="button button-secondary" type="button" disabled>EXPORT SESSION JSON <span aria-hidden="true">↓</span></button><span id="reportScope">Add an image to enable session export.</span></div><div class="report-disclosure">Reports include available hashes, measurements, metadata, credentials, tool results, and interpretation limits. Image bytes are not included.</div></article>
+    </section>
+
+    <section class="method-note"><span class="method-symbol">!</span><p><strong>Investigative leads require context.</strong> PIXINT reports embedded metadata and credentials when present; missing metadata or AI markers do not prove an image is original or human-made. Analysis libraries and the optional AI model load from public CDNs on demand; the selected image remains in this browser and is not uploaded. C2PA remote manifests and OCSP lookups are disabled.</p></section>
+    </div>
+  </main>
+  <footer class="footer"><a class="brand brand-small" href="#workspace" data-app-page="workspace"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span class="brand-name">PIXINT<span>IMAGE INTELLIGENCE</span></span></a><span>PRIVATE IMAGE ANALYSIS / WEB EDITION</span><span>FILES STAY ON YOUR DEVICE</span></footer>
+</body>
+</html>
+

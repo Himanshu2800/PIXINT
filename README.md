@@ -2,6 +2,12 @@
 
 Local Flask workspace for digital image forensics. Create a case, upload evidence, and run analyses from the evidence page. PIXINT preserves the uploaded bytes and keeps derived files and audit records alongside the SQLite database.
 
+## PIXINT Web edition
+
+The browser-local static edition is in [`web/`](web/). It includes the interactive workspace, image analysis, metadata and GPS inspection, comparison, and JSON export. Evidence stays in the visitor’s browser tab; the web edition does not upload or persist image files.
+
+Open `web/index.html` for local use. To deploy the static site on Vercel, use `web/` as the project root; no build step is required. The Flask case-management application below remains available separately.
+
 ## Run on Windows
 
 1. Install 64-bit Python 3.12 with the Python launcher enabled.
