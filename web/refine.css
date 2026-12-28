@@ -1,0 +1,3 @@
+#emptyState.empty-workspace{grid-template-columns:minmax(0,1fr);min-height:calc(100vh - 170px)}.empty-viewer{min-height:clamp(420px,calc(100vh - 220px),720px)}.empty-viewer:after{display:none}.empty-tool-list{display:none!important}.queue-list{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.queue-list::-webkit-scrollbar{display:none}.queue-list:has(.queue-empty){overflow:hidden}.queue-empty{min-width:0}
+@media(max-width:700px){#emptyState.empty-workspace{min-height:calc(100vh - 155px)}.empty-viewer{min-height:calc(100vh - 250px)}}
+
